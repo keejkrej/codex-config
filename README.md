@@ -24,6 +24,8 @@ Run `./install.sh` or `./install.ps1`. Both need Node.js for the TOML merge.
 
 The `paper` server runs the `paper` CLI that Paper Desktop installs into `~/.paper/bin`; add that
 directory to `PATH` (on Windows: `%USERPROFILE%\.paper\bin` in the user `Path`).
+The `ambient` server runs `ambient mcp` over stdio; keep Ambient Desktop (Rune) running and
+`ambient` on `PATH`.
 The `browse` server runs the `browse` CLI from `~/.local/bin`; keep that directory on `PATH`
 (on Windows: `%USERPROFILE%\.local\bin`) and install the browse extension in your Chrome-family browser.
 
@@ -64,8 +66,8 @@ settings or MCP configuration just to install them. Start a new Codex session to
 
 ## Ambient memory
 
-The `ambient` server is the MCP endpoint inside the running [Ambient](https://alexandria.so)
-desktop app (`http://127.0.0.1:8765/mcp`); its tools are unavailable when the app is closed.
+The `ambient` server is stdio via `ambient mcp` and requires [Ambient](https://alexandria.so)
+Desktop (Rune) running with `ambient` on `PATH`; its tools are unavailable when the app is closed.
 
 `AGENTS.md` carries the same "always check Ambient memory" block Ambient writes into this file
 itself, with the same `ambient-memory:begin/end` markers, so Ambient keeps managing it. The
