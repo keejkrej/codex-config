@@ -7,7 +7,7 @@ Portable config for [Codex CLI](https://github.com/openai/codex), copied into `~
 | File | Purpose | Installed as |
 | --- | --- | --- |
 | `AGENTS.md` | Global instructions for every session: the Ambient memory block plus primary-only orchestration rules | `~/.codex/AGENTS.md` |
-| `config.toml` | Essentials merged into the live config: `multi_agent` on, the `reviewer` agent registration, and the MCP servers (paper, ambient, mobbin through `mcp-remote`, browse) | merged into `~/.codex/config.toml` |
+| `config.toml` | Essentials merged into the live config: `multi_agent` on and the `reviewer` agent registration | merged into `~/.codex/config.toml` |
 | `agents/worker.toml`, `agents/scout.toml` | Standalone implementation and read-only research roles | `~/.codex/agents/` |
 | `agents/reviewer.toml` | `reviewer` agent: an independent, read-only code reviewer with the same brief as the other agents' reviewers | `~/.codex/agents/reviewer.toml` |
 | `scripts/merge_config.mjs` | Deep-merges `config.toml` into `~/.codex/config.toml` and backs up the live file first; needs `npm install` in this folder | not installed |
@@ -21,22 +21,6 @@ setting has to be removed from the live file by hand.
 ## New machine
 
 Run `./install.sh` or `./install.ps1`. Both need Node.js for the TOML merge.
-
-The `paper` server runs the `paper` CLI that Paper Desktop installs into `~/.paper/bin`; add that
-directory to `PATH` (on Windows: `%USERPROFILE%\.paper\bin` in the user `Path`).
-The `ambient` server runs `ambient mcp` over stdio; keep Ambient Desktop (Rune) running and
-`ambient` on `PATH`.
-The `browse` server runs the `browse` CLI from `~/.local/bin`; keep that directory on `PATH`
-(on Windows: `%USERPROFILE%\.local\bin`) and install the browse extension in your Chrome-family browser.
-
-`mobbin` runs through [`mcp-remote`](https://github.com/geelen/mcp-remote). The first time an agent
-starts it, a browser opens for the Mobbin login (Pro/Team/Enterprise plan required). The token is
-stored once in `~/.mcp-auth` and shared by every agent that starts the same `mcp-remote` command,
-so there is no `codex mcp login`. On Windows, `npx` must resolve to a real executable (mise shims
-do this); npm's own `npx.cmd` cannot be spawned without a shell, and the documented workaround is
-`cmd /c npx -y mcp-remote …`.
-
-Check everything with `codex mcp list`.
 
 ## Orchestration and roles
 
@@ -66,10 +50,15 @@ settings or MCP configuration just to install them. Start a new Codex session to
 
 ## Ambient memory
 
-The `ambient` server is stdio via `ambient mcp` and requires [Ambient](https://alexandria.so)
-Desktop (Rune) running with `ambient` on `PATH`; its tools are unavailable when the app is closed.
+The shared `ambient` server runs `ambient mcp` and uses the running Ambient Desktop (Rune) app.
 
 `AGENTS.md` carries the same "always check Ambient memory" block Ambient writes into this file
 itself, with the same `ambient-memory:begin/end` markers, so Ambient keeps managing it. The
 Ambient app also installs a Codex plugin that provides the same MCP server; if that plugin stays
 enabled you may see the ambient server twice in `codex mcp list`, so disable one of the two routes.
+
+## T3 Code MCP gateway
+
+Configure shared MCP servers through T3 Code. [t3code-config](https://github.com/keejkrej/t3code-config)
+
+Review existing entries with `codex mcp list`. To remove a duplicate, use `codex mcp remove <name>`.

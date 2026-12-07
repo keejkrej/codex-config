@@ -1,5 +1,5 @@
 # Essentials merged into ~/.codex/config.toml by install.sh. Codex owns the live
-# config; this file only carries what the reviewer agent and the MCP servers need.
+# config; this file only carries what the reviewer agent need.
 
 [features]
 multi_agent = true
@@ -12,19 +12,3 @@ job_max_runtime_seconds = 1800
 [agents.reviewer]
 description = "Independent code reviewer; read-only. Reports findings with file:line and never modifies files."
 config_file = "agents/reviewer.toml"
-
-[mcp_servers.paper]
-command = "paper"
-args = ["mcp"]
-
-[mcp_servers.ambient]
-command = "ambient"
-args = ["mcp"]
-
-[mcp_servers.mobbin]
-command = "npx"
-args = ["-y", "mcp-remote", "https://api.mobbin.com/mcp"]
-
-[mcp_servers.browse]
-command = "browse"
-args = ["mcp"]
