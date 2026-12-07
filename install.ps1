@@ -1,6 +1,6 @@
 # Apply Codex configuration from this repo (Windows / PowerShell).
 # Copies AGENTS.md and the reviewer agent into ~/.codex, and merges config.toml
-# (reviewer registration + MCP servers) into ~/.codex/config.toml. Codex owns the
+# (reviewer registration) into ~/.codex/config.toml. Codex owns the
 # live config; the merge only adds or overrides the keys listed here.
 [CmdletBinding()]
 param(
@@ -52,7 +52,7 @@ foreach ($d in @($CodexDir, (Join-Path $CodexDir "agents"))) {
 # 1. Global guidance
 Copy-File (Join-Path $Here "AGENTS.md") (Join-Path $CodexDir "AGENTS.md")
 
-# 2. Reviewer registration + MCP servers (merged, never copied wholesale)
+# 2. Reviewer registration (merged, never copied wholesale)
 Merge-ConfigFile (Join-Path $Here "config.toml") (Join-Path $CodexDir "config.toml")
 
 # 3. Reviewer agent
@@ -67,12 +67,7 @@ Write-Host ""
 Write-Host "==> Done. Installed:"
 Write-Host "    $CodexDir\AGENTS.md          <- $Here\AGENTS.md"
 Write-Host "    $CodexDir\agents\*.toml      <- $Here\agents"
-Write-Host "    $CodexDir\config.toml        (merged reviewer registration + MCP servers from $Here\config.toml)"
+Write-Host "    $CodexDir\config.toml        (merged reviewer registration from $Here\config.toml)"
 Write-Host ""
 Write-Host "==> Notes:"
-Write-Host "    mobbin runs through mcp-remote: the first time an agent starts it, a browser opens"
-Write-Host "    for the Mobbin login; the token is then shared by every agent via ~/.mcp-auth."
 Write-Host "    Nothing is linked: re-run this script after editing files here."
-Write-Host ""
-Write-Host "==> Verify with:"
-Write-Host "    codex mcp list"

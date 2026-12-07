@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/** Deep-merge essentials (reviewer registration + MCP servers) into ~/.codex/config.toml. */
+/** Deep-merge essentials (reviewer registration) into ~/.codex/config.toml. */
 
 import { mkdir, readFile, writeFile, lstat, unlink } from "node:fs/promises";
 import { dirname } from "node:path";

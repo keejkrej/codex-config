@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Apply Codex configuration from this repo.
 # Copies AGENTS.md and the reviewer agent into ~/.codex, and merges config.toml
-# (reviewer registration + MCP servers) into ~/.codex/config.toml. Codex owns the
+# (reviewer registration) into ~/.codex/config.toml. Codex owns the
 # live config; the merge only adds or overrides the keys listed here.
 set -euo pipefail
 
@@ -41,7 +41,7 @@ mkdir -p "$CODEX_DIR/agents"
 # 1. Global guidance
 copy_file "$HERE/AGENTS.md" "$CODEX_DIR/AGENTS.md"
 
-# 2. Reviewer registration + MCP servers (merged, never copied wholesale)
+# 2. Reviewer registration (merged, never copied wholesale)
 merge_config_file
 
 # 3. Reviewer agent
@@ -54,12 +54,7 @@ echo
 echo "==> Done. Installed:"
 echo "    $CODEX_DIR/AGENTS.md          <- $HERE/AGENTS.md"
 echo "    $CODEX_DIR/agents/*.toml      <- $HERE/agents/*.toml"
-echo "    $CODEX_DIR/config.toml        (merged reviewer registration + MCP servers from $HERE/config.toml)"
+echo "    $CODEX_DIR/config.toml        (merged reviewer registration from $HERE/config.toml)"
 echo
 echo "==> Notes:"
-echo "    mobbin runs through mcp-remote: the first time an agent starts it, a browser opens"
-echo "    for the Mobbin login; the token is then shared by every agent via ~/.mcp-auth."
 echo "    Nothing is linked: re-run this script after editing files here."
-echo
-echo "==> Verify with:"
-echo "    codex mcp list"
